@@ -4695,7 +4695,7 @@ types CountyViewTypes {
 						min_width = 370
 						max_width = 370
 					}
-					text = "[GUIBuildingNeedItem.GetPerLevelModifierDescription( Character.Self )]"
+					text = "[GUIBuildingNeedItem.GetPerLevelModifierDescriptionWithoutMarketEffect( Character.Self )]"
 				}
 
 				expand = {  }
@@ -4784,7 +4784,7 @@ types CountyViewTypes {
 				autoresize = yes
 				min_width = 280
 				max_width = 280
-				text = "[GUIBuildingNeedItem.GetPerLevelModifierDescription( Character.Self )]"
+				text = "[GUIBuildingNeedItem.GetPerLevelModifierDescriptionWithoutMarketEffect( Character.Self )]"
 				using = DefaultTooltipText
 			}
 		}
@@ -4923,7 +4923,7 @@ types CountyViewTypes {
 
 			# [SUI] START - 요구 자원 툴팁에 해당 자원으로 오르는 능력치 효과 표시
 			cooltip_paragraph = {
-				text = "[GUIBuildingNeedItem.GetPerLevelModifierDescription( Character.Self )]"
+				text = "[GUIBuildingNeedItem.GetPerLevelModifierDescriptionWithoutMarketEffect( Character.Self )]"
 				align = nobaseline
 			}
 			# [SUI] END
@@ -5981,7 +5981,7 @@ types CountyViewTypes {
 				}
 
 				text_single = {
-					text = HOLDING_VIEW_CURRENT_FOOD_SUPPLY
+					text = HOLDING_VIEW_FOOD_SUPPLY_VALUE
 					layoutpolicy_horizontal = expanding
 					autoresize = no
 				}
@@ -7734,7 +7734,7 @@ types CountyViewTypes {
 													min_width = 340
 													max_width = 370
 													autoresize = yes
-													text = "[GUIBuildingNeedItem.GetPerLevelModifierDescription( Character.Self )]"
+													text = "[GUIBuildingNeedItem.GetPerLevelModifierDescriptionWithoutMarketEffect( Character.Self )]"
 												}
 											}
 
@@ -7803,7 +7803,7 @@ types CountyViewTypes {
 													min_width = 280
 													max_width = 310
 													autoresize = yes
-													text = "[GUIBuildingNeedItem.GetPerLevelModifierDescription( Character.Self )]"
+													text = "[GUIBuildingNeedItem.GetPerLevelModifierDescriptionWithoutMarketEffect( Character.Self )]"
 												}
 
 												expand = {}
@@ -8108,9 +8108,15 @@ types CountyViewTypes {
 										}
 									}
 
-									# [SUI] START - 신규 지구 건설 상단 지구 아이콘 역할 분류 배지
+									# [SUI] START - 신규 지구 건설 상단 지구 아이콘 역할 분류 배지 + 1.21.1 추천 건설 아이콘
 									sui_building_type_role_badge = {
 										datacontext = "[GUIPotentialDistrictItem.GetDistrictType.GetPrimaryBuildingType]"
+									}
+
+									widget_icon_recommended_construction = {
+										visible = "[GUIPotentialDistrictItem.AccessAsPotentialItem.IsRecommendedConstruction]"
+										parentanchor = top|right
+										tooltip = "HOLDING_RECOMMENDED_CONSTRUCTION"
 									}
 									# [SUI] END
 								}
@@ -8552,8 +8558,14 @@ types CountyViewTypes {
 											}
 										}
 
-										# 신규 건설 목록 건물 역할 분류 아이콘 (7대 역할, 효과 비중 상위 최대 2개)
+										# 신규 건설 목록 건물 역할 분류 아이콘 + 1.21.1 추천 건설 아이콘
 										sui_building_role_badge = {}
+
+										widget_icon_recommended_construction = {
+											visible = "[GUIPotentialBuildingItem.AccessAsPotentialItem.IsRecommendedConstruction]"
+											parentanchor = top|right
+											tooltip = "HOLDING_RECOMMENDED_CONSTRUCTION"
+										}
 										# [SUI] END
 									}
 								}
@@ -10007,7 +10019,7 @@ types CountyViewTypes {
 																				min_width = 340
 																				max_width = 370
 																				autoresize = yes
-																				text = "[GUIBuildingNeedItem.GetPerLevelModifierDescription( Character.Self )]"
+																				text = "[GUIBuildingNeedItem.GetPerLevelModifierDescriptionWithoutMarketEffect( Character.Self )]"
 																			}
 																		}
 
@@ -10076,7 +10088,7 @@ types CountyViewTypes {
 																				min_width = 280
 																				max_width = 310
 																				autoresize = yes
-																				text = "[GUIBuildingNeedItem.GetPerLevelModifierDescription( Character.Self )]"
+																				text = "[GUIBuildingNeedItem.GetPerLevelModifierDescriptionWithoutMarketEffect( Character.Self )]"
 																			}
 
 																			expand = {}
@@ -10257,4 +10269,209 @@ template Main_Construction_Button {
 	#onclick = "[HoldingView.CloseTracksView]"
 	tooltip = "HOLDING_VIEW_CONSTRUCT_NEXT_BUILDING_TOOLTIP"
 	enabled = "[GUITrackItem.CanQueueNextBuilding]"
+
+	# [SUI] 1.21.1 Open Beta vanilla shared types
+	type widget_icon_recommended_construction = widget {
+		size = { 28 28 }
+		alwaystransparent = yes
+		tooltip = "HOLDING_RECOMMENDED_CONSTRUCTION_HERE"
+
+		background = {
+			using = Background_Area_Dark
+			margin = { 4 4 }
+
+			modify_texture = {
+				blend_mode = AlphaMultiply
+				texture = "gfx/interface/component_masks/mask_fade_circle.dds"
+			}
+		}
+
+		icon_flat_standard_gold = {
+			parentanchor = center
+			size = { 20 20 }
+			texture = "gfx/interface/icons/flat_icons/star.dds"
+		}
+	}
+
+	type widget_district_type_icon = widget {
+		size = { 100% 100% }
+
+		icon_district = {
+			parentanchor = center
+			block "district_icon_visible"
+			{	
+				visible = "[And( Nor( GUIDistrictItem.IsInQueue, GUIDistrictItem.CanConstructDistrict ), Nor( GUIDistrictItem.HasImmediatelyUpgradableBuilding, GUIDistrictItem.HasImmediatelyConstructableBuilding ) )]"
+			}
+			
+			
+			blockoverride "icon_district_modify" {
+				block "district_ruined_overlay" {
+					modify_texture = {
+						texture = "gfx/interface/colors/red.dds"
+						alpha = 0.8
+						visible = "[GUIDistrictItem.IsDistrictRuined]"
+						blend_mode = overlay
+					}
+				}
+			}
+		}
+
+		button_icon = {
+			parentanchor = center
+			block "district_button_visible"
+			{
+				visible = "[And( Nor( GUIDistrictItem.IsInQueue, GUIDistrictItem.CanConstructDistrict ), Or( GUIDistrictItem.HasImmediatelyUpgradableBuilding, GUIDistrictItem.HasImmediatelyConstructableBuilding ) )]"
+			}
+			
+			alwaystransparent = yes
+			size = { 62 62 }
+			texture = "[DistrictType.GetPrimaryBuildingType.GetTypeIcon]"
+		}
+	}
+
+	type widget_potential_district_type_icon = widget_district_type_icon {
+		blockoverride "district_ruined_overlay" {}
+		blockoverride "district_icon_visible" {
+			using = Cannot_Immediately_Build_GUIPotentialDistrictItem
+		}
+
+		blockoverride "district_button_visible" {
+			using = Can_Immediately_Build_GUIPotentialDistrictItem
+		}
+	}
+
+	type widget_building_type_icon = widget {
+		size = { 46 46 }
+
+		icon_building = {
+			size = { 100% 100% }
+			texture = "[GUIBuildingItem.GetCurrentOrConstrucingBuilding.GetTypeIcon]"
+			visible = "[Not( GUIBuildingItem.CanUpgradeImmediately )]"
+		}
+
+		button_icon = {
+			alwaystransparent = yes
+			size = { 100% 100% }
+			texture = "[GUIBuildingItem.GetCurrentOrConstrucingBuilding.GetTypeIcon]"
+			visible = "[GUIBuildingItem.CanUpgradeImmediately]"
+		}
+	}
+
+	type building_need_single_tooltip = object_tooltip_pop_out {
+		blockoverride "title_text" {
+			text = "SINGLE_TRADE_NEED_TOOLTIP_TITLE"
+			default_format = "#T"
+		}
+
+		blockoverride "concept_link" {
+			text = "[building_need|E]"
+		}
+
+		blockoverride "main_description" {
+			building_need_segment_tooltip = {}
+		}
+
+		# Keeps an enclosing tooltip's call_to_action, such as the market good's click to select, out of this one
+		blockoverride "call_to_action" {}
+	}
+
+	type internal_county_holding_status_maa = button_standard { # USE county_holding_status_maa instead!
+		size = { 1 48 }
+		layoutpolicy_horizontal = expanding
+
+		tooltip = "VIEW_MAA_ORIGIN_TT"
+
+		icon = {
+			texture = "[Regiment.GetMAAType.GetIcon]"
+			parentanchor = center
+			alwaystransparent = yes
+			size = { 32 32 }
+		}
+	}
+
+	type holding_road_tier_icon = widget {
+		size = { 30 30 }
+
+		icon = {
+			name = "road_tier_icon_0"
+			visible = "[EqualTo_int32( Road.GetTier, '(int32)0' )]"
+			size = { 100% 100% }
+
+			texture = "gfx/interface/icons/terrain_types/road_tiers.dds"
+			framesize = { 60 60 }
+			frame = 1
+			alpha = 0.5
+		}
+
+		icon = {
+			name = "road_tier_icon"
+			visible = "[GreaterThan_int32( Road.GetTier, '(int32)0' )]"
+			size = { 100% 100% }
+
+			texture = "gfx/interface/icons/terrain_types/road_tiers.dds"
+			framesize = { 60 60 }
+			frame = "[Min_int32( Road.GetTier, '(int32)5' )]"
+		}
+	}
+
+	type hbox_holding_road_indicator = hbox {
+		datacontext = "[HoldingView.GetProvince.GetHighestTierRoad]"
+		visible = "[And( Road.IsValid, Or( GreaterThan_int32( Road.GetTier, '(int32)0' ), Or( Road.IsImproving, Road.IsDeteriorating ) ) )]"
+		using = tooltip_ne
+
+		tooltipwidget = {
+			using = road_tooltip
+
+			blockoverride "road_tooltip_barony_roads" {
+				vbox = {
+					visible = "[Not( StringIsEmpty( HoldingView.GetProvince.GetOtherRoadsDescription ) )]"
+					layoutpolicy_horizontal = expanding
+					margin_top = 10
+
+					cooltip_paragraph = {
+						text = "[HoldingView.GetProvince.GetOtherRoadsDescription]"
+					}
+				}
+			}
+		}
+
+		holding_road_tier_icon = {
+
+			icon = {
+				visible = "[Road.IsImproving]"
+				parentanchor = bottom|right
+				position = { 4 2 }
+				size = { 18 18 }
+				texture = "gfx/interface/icons/change_indicator_icons.dds"
+				framesize = { 26 26 }
+				frame = 4
+				using = Color_Green
+			}
+
+			icon = {
+				visible = "[Road.IsDeteriorating]"
+				parentanchor = bottom|right
+				position = { 4 2 }
+				size = { 18 18 }
+				texture = "gfx/interface/icons/change_indicator_icons.dds"
+				framesize = { 26 26 }
+				frame = 2
+				using = Color_Red
+			}
+		}
+	}
+
+	type text_building_market_effects = text_single {
+		layoutpolicy_horizontal = expanding
+		autoresize = no
+		align = nobaseline
+		text = "BUILDING_MARKET_EFFECTS"
+		default_format = "#underline"
+
+		block "market_effects_source" {
+			visible = "[Not( StringIsEmpty( BuildingType.GetMarketEffectDescriptionAtProvince( GetPlayer.Self, Province.Self ) ) )]"
+			tooltip = "BUILDING_MARKET_EFFECTS_TOOLTIP"
+		}
+	}
+
 }
