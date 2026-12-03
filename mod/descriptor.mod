@@ -1,4 +1,4 @@
-version="0.3.6"
+version="0.3.7"
 tags={
 	"1.21 'Florin'"
 	"Interface"
