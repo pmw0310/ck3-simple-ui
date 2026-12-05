@@ -114,3 +114,4 @@
  SUI_PROFIT_PEAK_TT:0 "#T 역대 최고 수익 대비 추이#!\n역대 최고: [gold_i]#V +[TradeRouteItem.GetProfitHistoryMaxGold|2]/달#!\n현재 수익: [gold_i]#V +[TradeRoute.GetGoldEarnedLastTick|2]/달#!"
  SUI_FOOD_SHORTAGE_LABEL:0 "부족 자원:"
  SUI_PROFIT_PEAK_LABEL:0 "#N;bold 최고점#!"
+ SUI_OPT_CULTURAL_HOLDING_ICON:0 "봉토 지구 문화별 아이콘 표시 (1.21.1)"

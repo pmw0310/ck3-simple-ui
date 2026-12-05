@@ -10,7 +10,7 @@ types SimpleUIOptionsTypes
 
 		visible = "[GetVariableSystem.Exists( 'sui_options_open' )]"
 		position = { 630 120 }
-		size = { 430 435 }
+		size = { 430 475 }
 		movable = yes
 		allow_outside = yes
 		layer = middle
@@ -149,6 +149,18 @@ types SimpleUIOptionsTypes
 					}
 					blockoverride "text" {
 						text = "SUI_OPT_REALM_NEEDS_CARD"
+					}
+				}
+
+				# 9. 봉토 지구 문화별 일러스트 아이콘 표시 (1.21.1 바닐라 스타일, 기본 OFF)
+				button_checkbox_label = {
+					layoutpolicy_horizontal = expanding
+					onclick = "[GetVariableSystem.Toggle( 'sui_opt_cultural_holding_icon' )]"
+					blockoverride "checkbox" {
+						checked = "[GetVariableSystem.Exists( 'sui_opt_cultural_holding_icon' )]"
+					}
+					blockoverride "text" {
+						text = "SUI_OPT_CULTURAL_HOLDING_ICON"
 					}
 				}
 

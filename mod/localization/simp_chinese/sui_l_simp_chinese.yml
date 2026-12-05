@@ -114,3 +114,4 @@
  SUI_PROFIT_PEAK_TT:0 "#T 较历史峰值收益变化#!\n历史峰值: [gold_i]#V +[TradeRouteItem.GetProfitHistoryMaxGold|2]/月#!\n当前收益: [gold_i]#V +[TradeRoute.GetGoldEarnedLastTick|2]/月#!"
  SUI_FOOD_SHORTAGE_LABEL:0 "紧缺物资:"
  SUI_PROFIT_PEAK_LABEL:0 "#N;bold 峰值#!"
+ SUI_OPT_CULTURAL_HOLDING_ICON:0 "显示文化风格地产街区图标 (1.21.1)"
