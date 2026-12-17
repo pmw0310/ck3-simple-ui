@@ -2669,8 +2669,8 @@ types CountyViewTypes {
 						}
 
 						button_icon_can_upgrade = {
-							visible = "[GUIDistrictItem.HasImmediatelyUpgradableBuilding]"
-							tooltip = "HOLDING_DISTRICT_CAN_UPGRADE_BUILDING_NOW"
+							visible = no
+							tooltip = "HOLDING_DISTRICT_CAN_CONSTRUCT_BUILDING_NOW"
 							parentanchor = top|left
 						}
 
@@ -3532,8 +3532,8 @@ types CountyViewTypes {
 		# [SUI] END
 
 		button_icon_can_upgrade = {
-			visible = "[And( GUIDistrictItem.HasDistrict, GUIDistrictItem.HasImmediatelyUpgradableBuilding )]"
-			tooltip = "HOLDING_DISTRICT_CAN_UPGRADE_BUILDING_NOW"
+			visible = no
+			tooltip = "HOLDING_DISTRICT_CAN_CONSTRUCT_BUILDING_NOW"
 			parentanchor = top|left
 		}
 
@@ -3853,8 +3853,8 @@ types CountyViewTypes {
 
 
 		button_icon_can_upgrade = {
-			visible = "[And( GUIDistrictItem.HasDistrict, GUIDistrictItem.HasImmediatelyUpgradableBuilding )]"
-			tooltip = "HOLDING_DISTRICT_CAN_UPGRADE_BUILDING_NOW"
+			visible = no
+			tooltip = "HOLDING_DISTRICT_CAN_CONSTRUCT_BUILDING_NOW"
 			parentanchor = top|left
 		}
 
@@ -5332,8 +5332,8 @@ types CountyViewTypes {
 
 			# END OF TEMPORARY STATUSES
 			cooltip_paragraph = {
-				visible = "[GUIDistrictItem.HasImmediatelyUpgradableBuilding]"
-				text = "HOLDING_DISTRICT_CAN_UPGRADE_BUILDING_NOW"
+				visible = no
+				text = "HOLDING_DISTRICT_CAN_CONSTRUCT_BUILDING_NOW"
 			}
 
 			cooltip_paragraph = {
@@ -10388,7 +10388,7 @@ template Main_Construction_Button {
 			parentanchor = center
 			block "district_icon_visible"
 			{	
-				visible = "[And( Nor( GUIDistrictItem.IsInQueue, GUIDistrictItem.CanConstructDistrict ), Nor( GUIDistrictItem.HasImmediatelyUpgradableBuilding, GUIDistrictItem.HasImmediatelyConstructableBuilding ) )]"
+				visible = "[And( Nor( GUIDistrictItem.IsInQueue, GUIDistrictItem.CanConstructDistrict ), Not( GUIDistrictItem.HasImmediatelyConstructableBuilding ) )]"
 			}
 			
 			
@@ -10408,7 +10408,7 @@ template Main_Construction_Button {
 			parentanchor = center
 			block "district_button_visible"
 			{
-				visible = "[And( Nor( GUIDistrictItem.IsInQueue, GUIDistrictItem.CanConstructDistrict ), Or( GUIDistrictItem.HasImmediatelyUpgradableBuilding, GUIDistrictItem.HasImmediatelyConstructableBuilding ) )]"
+				visible = "[And( Nor( GUIDistrictItem.IsInQueue, GUIDistrictItem.CanConstructDistrict ), GUIDistrictItem.HasImmediatelyConstructableBuilding )]"
 			}
 			
 			alwaystransparent = yes
@@ -10559,6 +10559,156 @@ template Main_Construction_Button {
 		block "market_effects_source" {
 			visible = "[Not( StringIsEmpty( BuildingType.GetMarketEffectDescriptionAtProvince( GetPlayer.Self, Province.Self ) ) )]"
 			tooltip = "BUILDING_MARKET_EFFECTS_TOOLTIP"
+		}
+	}
+
+
+	# [SUI] 1.21.2 vanilla shared types
+	type widget_icon_can_upgrade_building = widget {
+		size = { 20 20 }
+		alwaystransparent = yes
+
+		icon_overlay_mask = {
+			visible = "[GUIBuildingItem.CanUpgradeImmediately]"
+			parentanchor = center
+			size = { 16 16 }
+			alwaystransparent = yes
+			texture = "gfx/interface/icons/flat_icons/hammer_masked.dds"
+
+			tooltip = "HOLDING_BUILDING_CAN_UPGRADE_NOW"
+
+			modify_texture = {
+				block "constructability_icon_texture" {
+					texture = "gfx/interface/colors/gold.dds"
+				}
+				blend_mode = add
+				alpha = 0.25
+			}
+
+			blockoverride "master_color_frame" {
+				frame = 1
+			}
+		}
+
+		icon_overlay_mask = {
+			visible = "[GUIBuildingItem.CanUpgradeOnceAffordable]"
+			parentanchor = center
+			size = { 16 16 }
+			alwaystransparent = yes
+			texture = "gfx/interface/icons/flat_icons/hammer_masked.dds"
+
+			tooltip = "HOLDING_BUILDING_CAN_UPGRADE_ONCE_AFFORDABLE"
+
+			modify_texture = {
+				block "constructability_icon_texture" {
+					texture = "gfx/interface/colors/gold.dds"
+				}
+				blend_mode = add
+				alpha = 0.25
+			}
+
+			blockoverride "master_color_frame" {
+				frame = 7
+			}
+		}
+	}
+
+	type widget_icon_can_construct_in_district = widget {
+		size = { 20 20 }
+		alwaystransparent = yes
+
+		icon_overlay_mask = {
+			visible = "[GUIDistrictItem.HasImmediatelyConstructableBuilding]"
+
+			parentanchor = center
+			size = { 16 16 }
+			alwaystransparent = yes
+			texture = "gfx/interface/icons/flat_icons/hammer_masked.dds"
+
+			tooltip = "HOLDING_DISTRICT_CAN_CONSTRUCT_BUILDING_NOW"
+
+			modify_texture = {
+				block "constructability_icon_texture" {
+					texture = "gfx/interface/colors/gold.dds"
+				}
+				blend_mode = add
+				alpha = 0.25
+			}
+
+			blockoverride "master_color_frame" {
+				frame = 1
+			}
+		}
+
+		icon_overlay_mask = {
+			visible = "[GUIDistrictItem.HasConstructableBuildingOnceAffordable]"
+
+			parentanchor = center
+			size = { 16 16 }
+			alwaystransparent = yes
+			texture = "gfx/interface/icons/flat_icons/hammer_masked.dds"
+
+			tooltip = "HOLDING_DISTRICT_CAN_CONSTRUCT_BUILDING_ONCE_AFFORDABLE"
+
+			modify_texture = {
+				block "constructability_icon_texture" {
+					texture = "gfx/interface/colors/gold.dds"
+				}
+				blend_mode = add
+				alpha = 0.25
+			}
+
+			blockoverride "master_color_frame" {
+				frame = 7
+			}
+		}
+	}
+
+	type vbox_construct_district_buttons = vbox {
+
+		button_standard = {
+			size = { 120 36 }
+			layoutpolicy_horizontal = expanding
+
+			text = "START_CONSTRUCTION"
+			using = tooltip_es
+
+			using = Can_Immediately_Build_GUIPotentialDistrictItem
+
+			enabled = "[GUIPotentialDistrictItem.CanConstruct]"
+			onclick = "[GUIPotentialDistrictItem.Queue]"
+			onclick = "[GetVariableSystem.Clear( 'selected_potential_district' )]"
+			clicksound = "event:/DLC/EP5/SFX/UIX/ep5_uix_district_build_start"
+			tooltip = "[GUIPotentialDistrictItem.GetTooltip( GetPlayer.Self )]"
+		}
+
+		button_tertiary = {
+			size = { 120 36 }
+			layoutpolicy_horizontal = expanding
+
+			text = "QUEUE_CONSTRUCTION"
+			using = tooltip_es
+
+			visible = "[And( Not( GUIPotentialDistrictItem.IsSponsorConstructionVisible ), And( GUIPotentialDistrictItem.CanQueue, Not( GUIPotentialDistrictItem.CanConstruct ) ) )]"
+			enabled = "[GUIPotentialDistrictItem.CanQueue]"
+			onclick = "[GUIPotentialDistrictItem.Queue]"
+			clicksound = "event:/DLC/EP5/SFX/UIX/ep5_uix_district_build_start"
+			tooltip = "[GUIPotentialDistrictItem.GetTooltip( GetPlayer.Self )]"
+		}
+
+		button_standard = {
+			size = { 120 36 }
+			layoutpolicy_horizontal = expanding
+
+			text = "merchant_sponsor_construction_button"
+			onclick = "[HoldingView.CloseTracksView]"
+			tooltip = "merchant_sponsor_construction_button_tooltip"
+			using = tooltip_es
+
+			visible = "[GUIPotentialDistrictItem.IsSponsorConstructionVisible]"
+			enabled = "[GUIPotentialDistrictItem.CanOpenSponsorConstructionInteraction]"
+			onclick = "[GUIPotentialDistrictItem.OpenSponsorConstructionInteraction]"
+			tooltip_when_disabled = "[GUIPotentialDistrictItem.GetSponsorConstructionBlockTooltip]"
 		}
 	}
 

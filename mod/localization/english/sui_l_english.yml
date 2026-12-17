@@ -33,8 +33,7 @@
  SUI_CKTO_HINT_NO_GOOD:0 "Select a good below to enable automation"
  SUI_MARKET_FOOTER_LEGEND:0 "#high [HoldingView.GetCountyTitle.GetNameNoTierNoTooltip]#! #weak Borders: #trade_surplus Blue#! Produced Surplus · #trade_need Amber#! Holding Need#!"
  SUI_OPTIONS_TITLE:0 "Simple UI Building Options"
- SUI_OPTIONS_BTN_TT:0 "#T Simple UI Display Options#!
-Toggle building and district display features in real time."
+ SUI_OPTIONS_BTN_TT:0 "#T Simple UI Display Options#!\nToggle building and district display features in real time."
  SUI_OPT_NEED_DOTS:0 "Show Resource Status Dots Above Buildings"
  SUI_OPT_UPGRADE_ICON:0 "Show Upgradeable Arrow Icon"
  SUI_OPT_BUILD_ICON:0 "Show Buildable Hammer Icon"

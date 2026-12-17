@@ -137,7 +137,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -160,7 +160,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -483,7 +483,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -506,7 +506,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -699,7 +699,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -728,7 +728,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -945,7 +945,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -971,7 +971,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -1287,7 +1287,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -1316,7 +1316,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -1551,7 +1551,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -1577,7 +1577,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -1758,7 +1758,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -1787,7 +1787,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -2049,7 +2049,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -2075,7 +2075,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -2334,7 +2334,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -2360,7 +2360,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -2583,7 +2583,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -2609,7 +2609,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -2811,7 +2811,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -2837,7 +2837,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -3117,7 +3117,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -3146,7 +3146,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -3423,7 +3423,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -3449,7 +3449,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -3648,7 +3648,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -3674,7 +3674,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -3916,7 +3916,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -3945,7 +3945,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -4219,7 +4219,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -4248,7 +4248,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -4448,7 +4448,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -4477,7 +4477,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -4693,7 +4693,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -4716,7 +4716,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -4910,7 +4910,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_MAIN_BUILDING"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
@@ -4931,7 +4931,7 @@ types SimpleUIDistrictCodexTypes
 								layoutpolicy_horizontal = expanding
 								text = "CONSTRUCT_DISTRICTS_POTENTIAL_BUILDINGS"
 								default_format = "#weak"
-								fontsize = 12
+								fontsize = 13
 								align = left|nobaseline
 							}
 
